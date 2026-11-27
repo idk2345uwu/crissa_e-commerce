@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CCRISA | Plataforma E-Commerce B2B de Servicios Eléctricos en Atacama</title>
+  <meta name="description" content="Reserva directa de ensayos e inspecciones eléctricas y carrito de cotización formal MT/AT para minería e industria en Copiapó y Atacama." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- NAV FIJA (V1) -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" aria-label="Inicio CCRISA">
+        <span class="brand-mark">⚡</span>
+        <div>
+          <strong>CCRISA</strong>
+          <small>Servicios Eléctricos B2B</small>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#recomendaciones">Recomendaciones ML</a>
+        <a href="#portal">Mi Cuenta / Folios</a>
+        <a href="#confianza">Confianza</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" id="btn-open-portal">Iniciar Sesión Empresa</button>
+        <button class="btn btn-amber btn-sm" id="btn-open-cart" aria-label="Abrir carrito híbrido">
+          Carrito (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- V1: INICIO / HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge badge-amber">Copiapó • Región de Atacama • Certificación SEC</span>
+          <h1>Servicios Eléctricos BT/MT/AT para Minería e Industria</h1>
+          <p>
+            Reserva y paga en línea ensayos e inspecciones estandarizadas, o arma tu
+            <strong>Carrito de Cotización Formal</strong> para proyectos a medida con adjunto de planos PDF y seguimiento privado en tiempo real.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalogo" class="btn btn-amber">Explorar Catálogo B2B</a>
+            <a href="#portal" class="btn btn-ghost">Acceder a Mis Solicitudes</a>
+          </div>
+          <div class="stats-row">
+            <div><strong>90%</strong><span>Talento Atacama</span></div>
+            <div><strong>SEC</strong><span>Personal Certificado</span></div>
+            <div><strong>11%</strong><span>Participación Femenina</span></div>
+            <div><strong>7%</strong><span>Pueblos Originarios</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/hero-atacama.png" alt="Líneas de transmisión eléctrica MT/AT e inspección con dron en Atacama" />
+        </div>
+      </div>
+      <!-- Accesos rápidos a las 5 líneas reales -->
+      <div class="container quick-cats" aria-label="Acceso rápido por línea de servicio">
+        <button class="pill-cat" data-quick-cat="Inspección y Mantención">Inspección y Mantención</button>
+        <button class="pill-cat" data-quick-cat="Proyectos Eléctricos">Proyectos Eléctricos</button>
+        <button class="pill-cat" data-quick-cat="Ingeniería Eléctrica">Ingeniería Eléctrica</button>
+        <button class="pill-cat" data-quick-cat="Ensayos y Pruebas">Ensayos y Pruebas</button>
+        <button class="pill-cat" data-quick-cat="Instrumentación">Instrumentación</button>
+      </div>
+    </section>
+
+    <!-- V2: CATÁLOGO FILTRABLE -->
+    <section id="catalogo" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">V2 • Catálogo Técnico E-Commerce</span>
+            <h2>Catálogo de Servicios Eléctricos e Instrumentación</h2>
+            <p>Filtra por línea de servicio, nivel de tensión (BT/MT/AT) o modalidad comercial. Los enlaces UTM de campañas pre-filtran esta vista automáticamente.</p>
+          </div>
+          <span id="utm-banner" class="badge badge-green hidden"></span>
+        </div>
+
+        <div class="filters-bar">
+          <input type="search" id="search-input" placeholder="Buscar servicio (ej. termografía, línea MT, Hi-Pot, puesta a tierra)..." aria-label="Buscar servicio" />
+          <select id="filter-category" aria-label="Filtrar por categoría">
+            <option value="ALL">Todas las categorías (5 líneas)</option>
+            <option value="Inspección y Mantención">1. Inspección, Mantención y Emergencias</option>
+            <option value="Proyectos Eléctricos">2. Ejecución de Proyectos Eléctricos</option>
+            <option value="Ingeniería Eléctrica">3. Desarrollo e Implementación de Ingeniería</option>
+            <option value="Ensayos y Pruebas">4. Ensayos, Pruebas Eléctricas y Puesta en Marcha</option>
+            <option value="Instrumentación">5. Trabajos de Instrumentación</option>
+          </select>
+          <select id="filter-voltage" aria-label="Filtrar por nivel de tensión">
+            <option value="ALL">Tensión: Todas (BT/MT/AT)</option>
+            <option value="BT">Baja Tensión (BT)</option>
+            <option value="MT">Media Tensión (MT)</option>
+            <option value="AT">Alta Tensión (AT)</option>
+          </select>
+          <select id="filter-mode" aria-label="Filtrar por modalidad comercial">
+            <option value="ALL">Modalidad: Todas</option>
+            <option value="RESERVA">Reserva y Pago Directo</option>
+            <option value="COTIZACION">Cotización Formal (A Medida)</option>
+          </select>
+        </div>
+
+        <div id="catalog-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- V6: RECOMENDADOR HÍBRIDO TRANSPARENTE -->
+    <section id="recomendaciones" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">V6 • Inteligencia Aplicada y Recomendador Híbrido</span>
+            <h2>Recomendaciones Técnicas según Normativa SEC</h2>
+            <p>Combina reglas normativas SEC y similitud técnica de contenido. Cada sugerencia explica transparentemente su criterio y se adapta también en Ficha (V3), Carrito (V4) y Postventa privada (V5).</p>
+          </div>
+        </div>
+        <div class="rec-controls">
+          <span>Explorar sugerencias por tipo de proyecto:</span>
+          <button class="chip active" data-rec-ctx="LINEA_MT">Proyecto: Línea Media Tensión</button>
+          <button class="chip" data-rec-ctx="TRANSFORMADOR">Proyecto: Montaje Transformador</button>
+          <button class="chip" data-rec-ctx="PLANTA_BT">Operación: Planta Industrial BT</button>
+        </div>
+        <div id="rec-grid" class="rec-grid"></div>
+      </div>
+    </section>
+
+    <!-- V5: CUENTA EMPRESA PRIVADA Y SEGUIMIENTO DE FOLIOS (AISLADO POR RUT) -->
+    <section id="portal" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">V5 • Portal Privado Cliente B2B (Aislado por RUT)</span>
+            <h2>Cuenta Empresa y Seguimiento de Solicitudes</h2>
+            <p>Por seguridad y privacidad (RNF-01 / Ley N° 21.719), cada empresa accede exclusivamente a sus propios folios mediante autenticación por RUT o validación conjunta de Folio + RUT.</p>
+          </div>
+          <div id="account-pill" class="account-pill hidden">
+            <div>
+              <strong id="acc-company"></strong>
+              <span id="acc-rut"></span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-logout">Cerrar Sesión</button>
+          </div>
+        </div>
+
+        <!-- ESTADO BLOQUEADO: SIN SESIÓN NO SE MUESTRAN DATOS DE TERCEROS -->
+        <div id="portal-auth-gate" class="auth-gate">
+          <div class="auth-card">
+            <span class="badge badge-navy">Acceso Autenticado (RF-01)</span>
+            <h3>Iniciar Sesión Cuenta Empresa</h3>
+            <p>Visualiza únicamente el historial de reservas y cotizaciones asociadas a tu RUT empresarial.</p>
+            <form id="login-form" class="auth-form">
+              <label>RUT Empresa *
+                <input type="text" id="login-rut" required placeholder="Ej. 76.482.190-K" />
+              </label>
+              <label>Razón Social (para cuentas nuevas)
+                <input type="text" id="login-company" placeholder="Ej. Constructora Norte SpA" />
+              </label>
+              <label>Contraseña *
+                <input type="password" id="login-pass" required placeholder="••••••••" />
+              </label>
+              <button type="submit" class="btn btn-navy btn-full">Ingresar a Mi Portal Privado</button>
+            </form>
+            <div class="demo-hint">
+              <span>¿Evaluando el prototipo?</span>
+              <button type="button" class="link-btn" id="btn-fill-demo">Cargar credenciales de prueba (Minera Atacama SpA)</button>
+            </div>
+          </div>
+
+          <div class="auth-card">
+            <span class="badge badge-amber">Consulta Puntual Segura (RF-08)</span>
+            <h3>Consultar un Folio Específico</h3>
+            <p>Requiere coincidencia exacta entre tu <strong>N° de Folio</strong> y el <strong>RUT titular</strong> para evitar acceso a cotizaciones de terceros.</p>
+            <form id="lookup-form" class="auth-form">
+              <label>N° de Folio *
+                <input type="text" id="lookup-folio" required placeholder="Ej. CCR-2026-041" />
+              </label>
+              <label>RUT Empresa Titular *
+                <input type="text" id="lookup-rut" required placeholder="Ej. 76.482.190-K" />
+              </label>
+              <button type="submit" class="btn btn-amber btn-full">Validar y Consultar Folio</button>
+            </form>
+            <div id="lookup-result" class="lookup-result hidden"></div>
+          </div>
+        </div>
+
+        <!-- ESTADO AUTENTICADO: SOLO MUESTRA LOS FOLIOS DEL CLIENTE ACTIVO -->
+        <div id="portal-private-view" class="hidden">
+          <div class="privacy-notice">
+            🔒 <strong>Sesión privada verificada:</strong> Estás viendo únicamente las solicitudes registradas bajo el RUT <strong id="privacy-rut-badge"></strong>. Ningún otro cliente puede acceder a tus folios ni planos adjuntos.
+          </div>
+
+          <div class="portal-search">
+            <input type="text" id="folio-search" placeholder="Filtrar dentro de tus folios (ej. número o servicio)..." aria-label="Buscar entre tus folios" />
+          </div>
+
+          <div id="orders-list" class="orders-list"></div>
+
+          <!-- V6 Postventa personalizada para el cliente autenticado -->
+          <div id="postventa-box" class="postventa-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V7: MARKETING SOCIAL Y PRUEBA SOCIAL -->
+    <section id="confianza" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">V7 • Marketing Social B2B y Prueba Social Verificada</span>
+            <h2>Confianza Operativa, Reseñas Verificadas y Actividad Social</h2>
+            <p>Integración con LinkedIn, Instagram técnico y YouTube con trazabilidad UTM. Los testimonios se publican anonimizados o con autorización expresa del mandante.</p>
+          </div>
+        </div>
+
+        <div class="social-layout">
+          <div>
+            <h3 class="sub-title">Reseñas Verificadas de Clientes B2B (4,9 / 5,0 ★)</h3>
+            <div class="reviews-stack">
+              <article class="review-card">
+                <div class="review-top">
+                  <strong>Jefe de Mantención Eléctrica • Sector Minería Atacama</strong>
+                  <span class="stars">★★★★★</span>
+                </div>
+                <p>«Reservamos la inspección termográfica con dron en menos de cinco minutos y recibimos el informe técnico certificado SEC al día siguiente sin detener la planta.»</p>
+                <small>Servicio verificado • Inspección Termográfica MT/AT (Cliente autorizado)</small>
+              </article>
+              <article class="review-card">
+                <div class="review-top">
+                  <strong>Gerente de Operaciones • Sector Agroindustria Copiapó</strong>
+                  <span class="stars">★★★★★</span>
+                </div>
+                <p>«El carrito de cotización nos permitió adjuntar los planos del tablero de forma confidencial y sumar la medición de puesta a tierra sugerida en la misma visita.»</p>
+                <small>Servicio verificado • Ingeniería de Tableros + Puesta a Tierra (Cliente autorizado)</small>
+              </article>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="sub-title">Últimas Publicaciones Técnicas (LinkedIn e Instagram)</h3>
+            <div class="feed-grid">
+              <article class="feed-card">
+                <img src="assets/termografia.png" alt="Detección termográfica de punto caliente en subestación MT" />
+                <div class="feed-body">
+                  <span class="tag-social tag-ig">Instagram Reel • UTM</span>
+                  <h4>Cómo detectar puntos calientes en subestaciones MT antes de una falla</h4>
+                  <button class="link-btn" data-utm-cat="Inspección y Mantención" data-utm-label="Campaña Instagram: Termografía MT">Ver servicio en catálogo →</button>
+                </div>
+              </article>
+              <article class="feed-card">
+                <img src="assets/lineas-mt.png" alt="Construcción de línea eléctrica de Media Tensión en Atacama" />
+                <div class="feed-body">
+                  <span class="tag-social tag-li">LinkedIn Caso de Éxito • UTM</span>
+                  <h4>Energización de línea MT y pruebas Hi-Pot bajo pliego normativo SEC</h4>
+                  <button class="link-btn" data-utm-cat="Proyectos Eléctricos" data-utm-label="Campaña LinkedIn: Proyectos MT/AT">Cotizar proyecto MT/AT →</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="lead-magnet">
+          <div>
+            <span class="badge badge-amber">Recurso Técnico Gratuito • Campaña LinkedIn B2B</span>
+            <h3>Guía Checklist Pre-Energización y Cumplimiento SEC para Faenas (PDF)</h3>
+            <p>Descarga nuestra lista de verificación de ensayos obligatorios (Hi-Pot, aislación y puesta a tierra) antes de energizar proyectos MT/AT.</p>
+          </div>
+          <button class="btn btn-amber" id="btn-download-guide">Descargar Guía SEC</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>CCRISA — Servicios Eléctricos en Atacama</strong>
+        <p>Copayapu 988, Copiapó, Región de Atacama • administracion@ccrisa.cl • +56 9 8880 5322</p>
+      </div>
+      <p class="footer-note">Prototipo académico E-Commerce B2B (WordPress + WooCommerce / AWS Lightsail / Webpay Plus) • Cumplimiento Ley N° 19.628 y Ley N° 21.719</p>
+    </div>
+  </footer>
+
+  <!-- V3: MODAL FICHA DE SERVICIO -->
+  <div id="service-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" data-close-modal aria-label="Cerrar ficha">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- V4: DRAWER CARRITO HÍBRIDO Y CHECKOUT DUAL -->
+  <aside id="cart-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-label="Carrito híbrido y checkout">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">V4 • Carrito Híbrido y Checkout Dual</span>
+          <h2>Tu Solicitud B2B</h2>
+        </div>
+        <button class="modal-close" data-close-drawer aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="cart-items"></div>
+        <div id="cart-cross-sell" class="cross-sell hidden"></div>
+
+        <form id="checkout-form" class="checkout-form hidden">
+          <h3>Datos de tu Empresa y Cierre</h3>
+          <div class="form-grid">
+            <label>RUT Empresa *
+              <input type="text" id="b2b-rut" required placeholder="Ej. 77.123.456-K" />
+            </label>
+            <label>Razón Social *
+              <input type="text" id="b2b-company" required placeholder="Ej. Mi Empresa SpA" />
+            </label>
+            <label>Rubro *
+              <select id="b2b-sector">
+                <option value="Minería">Minería y Contratistas</option>
+                <option value="Industria">Industria / Agroindustria</option>
+                <option value="Público">Sector Público / Distribución</option>
+              </select>
+            </label>
+            <label>Comuna / Faena (Despliegue)
+              <select id="b2b-commune">
+                <option value="Copiapó" data-fee="0">Copiapó (Sin recargo)</option>
+                <option value="Tierra Amarilla" data-fee="35000">Tierra Amarilla (+$35.000)</option>
+                <option value="Caldera" data-fee="55000">Caldera (+$55.000)</option>
+                <option value="Diego de Almagro" data-fee="95000">Diego de Almagro / Faena (+$95.000)</option>
+                <option value="Vallenar" data-fee="110000">Vallenar (+$110.000)</option>
+              </select>
+            </label>
+            <label>Urgencia Operativa
+              <select id="b2b-urgency">
+                <option value="Estándar">Planificada / Estándar</option>
+                <option value="Alta">Alta (Parada programada)</option>
+                <option value="Crítica">Crítica / Emergencia en Faena</option>
+              </select>
+            </label>
+            <label>Adjuntar Plano / Bases PDF (≤ 25 MB → S3)
+              <input type="file" id="b2b-pdf" accept=".pdf" />
+            </label>
+          </div>
+
+          <div id="payment-section" class="payment-box">
+            <strong>Medio de pago para ítems de Reserva Directa:</strong>
+            <div class="radio-row">
+              <label><input type="radio" name="paymethod" value="Webpay Plus (Transbank PCI-DSS)" checked /> Webpay Plus (Débito/Crédito)</label>
+              <label><input type="radio" name="paymethod" value="Transferencia / Orden de Compra" /> Transferencia / OC</label>
+            </div>
+          </div>
+
+          <div class="totals-box" id="checkout-totals"></div>
+
+          <label class="consent-check">
+            <input type="checkbox" id="b2b-consent" checked required />
+            <span>Acepto la Política de Privacidad (Ley N° 19.628 y Ley N° 21.719). Los planos PDF se almacenan cifrados en Amazon S3 y solo son visibles para mi cuenta e Ingeniería CCRISA.</span>
+          </label>
+
+          <button type="submit" class="btn btn-amber btn-full" id="btn-submit-checkout">Confirmar Solicitud / Pagar Reserva</button>
+        </form>
+
+        <div id="checkout-success" class="success-box hidden"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BANNER PRIVACIDAD OPT-IN (LEY 21.719) -->
+  <div id="cookie-banner" class="cookie-banner" role="region" aria-label="Consentimiento de privacidad">
+    <p>
+      <strong>Privacidad B2B (Ley N° 21.719):</strong> Usamos analítica GA4 y LinkedIn Insight Tag solo con tu consentimiento para mejorar recomendaciones técnicas. Tus planos PDF y cotizaciones son estrictamente privados.
+    </p>
+    <div class="cookie-actions">
+      <button class="btn btn-outline btn-sm" id="cookie-reject">Solo esenciales</button>
+      <button class="btn btn-amber btn-sm" id="cookie-accept">Aceptar analítica</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
